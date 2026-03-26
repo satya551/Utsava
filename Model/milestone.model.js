@@ -7,7 +7,22 @@ const MileStone = sequelize.define('milestones',{
         primaryKey:true,
         autoIncrement:true
     },
+    title:{
+      type:DataTypes.STRING,
+      allowNull:false  
+    },
     status:{
-        type:DataTypes.STRING
+        type:DataTypes.ENUM("pending","Progressing","Completed","cancled"),
+        allowNull:false,
+        defaultValue:"pending"
+    },
+    dueTime:{
+        type:DataTypes.DATE,
+        allowNull:false
+    },
+    bookingId:{
+        type:DataTypes.INTEGER,
+        allowNull:false
     }
 })
+export default MileStone;

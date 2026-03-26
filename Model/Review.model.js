@@ -7,11 +7,16 @@ const Review = sequelize.define('reviews',{
         primaryKey:true,
         autoIncrement:true
     },
-    Review:{
-        type:DataTypes.ENUM('1','2','3','4','5')
+    userReviews:{
+        type:DataTypes.ENUM('1','2','3','4','5'),
+        defaultValue:"1"
     },
     comment:{
         type:DataTypes.TEXT
+    },
+    bookingId:{
+        type:DataTypes.INTEGER,
+        allowNull:false
     }
 });
 export default Review;

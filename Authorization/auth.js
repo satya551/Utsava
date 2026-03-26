@@ -1,23 +1,23 @@
-import jwt from 'jsonwebtoken';
+import jwt, { decode } from 'jsonwebtoken';
 import dotenv from 'dotenv'
 dotenv.config();
 const auth = (request, response, next) => {
     try {
-        if (request.headers.authorization) {
-            const token = request.headers.authorization.split(" ")[1];
-            const status = jwt.verify(token, process.env.SECRET_KEY);
-            if (status)
-                console.log("authorization successfully");
-                next()
+        if (!request.headers.authorization)
             return response.status(409).json({ Error: "unauthorized access" });
-        }
-        else {
-            throw new Error();
-        }
+
+        const token = request.headers.authorization.split(" ")[1];
+        const decoded = jwt.verify(token, process.env.SECRET_KEY);
+
+        console.log("authorization successfully");
+        request.user = decoded;
+        console.log(decoded);
+        next()
+
     }
-    catch(err){
+    catch (err) {
         console.log(err);
-        return response.status(401).json({error:"Unauthorized access"});
+        return response.status(401).json({ error: "Unauthorized access" });
     }
 }
 

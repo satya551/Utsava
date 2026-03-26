@@ -17,6 +17,10 @@ const User  = sequelize.define('users',{
         unique:true,
         allowNull:false
     },
+    role:{
+        type:DataTypes.ENUM("user","vender"),
+        defaultValue:"user"
+    },
     password:{
         type:DataTypes.STRING,
         allowNull:false

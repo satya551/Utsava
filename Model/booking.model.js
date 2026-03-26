@@ -11,16 +11,39 @@ const Booking = sequelize.define('bookings',{
         type:DataTypes.DATE,
         allowNull:false
     },
-    location:{
-        type:DataTypes.GEOGRAPHY,
+    country:{
+        type:DataTypes.STRING,
+        allowNull:false
+    },
+    city:{
+        type:DataTypes.STRING,
+        allowNull:false
+    },
+    place:{
+        type:DataTypes.STRING,
         allowNull:false
     },
     status:{
-        type:DataTypes.TEXT,
+        type:DataTypes.ENUM(
+            "pending",
+            "confirmed",
+            "completed",
+            "cancelled"
+        ),
+        defaultValue:"pending"
+    },
+
+    priceAtBooking:{
+        type:DataTypes.DECIMAL(10,2),
         allowNull:false
     },
-    priceAtBooking:{
-        type:DataTypes.TEXT
+    userId:{
+        type:DataTypes.INTEGER,
+        allowNull:false
+    },
+    serviceId:{
+        type:DataTypes.INTEGER,
+        allowNull:false
     }
 });
 

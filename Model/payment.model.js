@@ -18,6 +18,10 @@ const Payment = sequelize.define('payments',{
     gatewayRef:{
         type:DataTypes.STRING,
         allowNull:false
+    },
+    bookingId:{
+        type:DataTypes.INTEGER,
+        allowNull:false
     }
 });
 export default Payment;

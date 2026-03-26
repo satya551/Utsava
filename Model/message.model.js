@@ -14,6 +14,14 @@ const Message = sequelize.define('messages',{
     content:{
         type:DataTypes.TEXT,
         allowNull:false
+    },
+    userId:{
+        type:DataTypes.INTEGER,
+        allowNull:false
+    },
+    venderId:{
+        type:DataTypes.INTEGER,
+        allowNull:false
     }
 });
 export default Message;

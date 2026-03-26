@@ -3,7 +3,8 @@ import dotenv from 'dotenv'
 dotenv.config();
 const sequelize = new Sequelize('fetezyDB','root',process.env.DATABASE_PWD,{
     host:'localhost',
-    dialect:"mysql"
+    dialect:"mysql",
+    logging:false
 });
 sequelize.sync()
 .then(()=>{
